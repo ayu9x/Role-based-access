@@ -4,9 +4,10 @@ const User = require('../models/User');
 
 // Generate JWT token
 const generateToken = (user) => {
+  const secret = process.env.JWT_SECRET || 'your_super_secret_jwt_key_change_this';
   return jwt.sign(
     { id: user._id, role: user.role },
-    process.env.JWT_SECRET,
+    secret,
     { expiresIn: '7d' }
   );
 };
