@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow Dashboard - View your tasks, projects and team progress.">
+  <title>Dashboard — TaskFlow</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <button class="mobile-toggle">☰</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>⚡ TaskFlow</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Menu</div>
+          <a href="/dashboard.html" class="nav-item active"><span class="icon">📊</span> Dashboard</a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Projects</div>
+          <div id="sidebar-projects"></div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="user-details">
+            <div class="user-name" id="sidebar-user-name">User</div>
+            <div class="user-role" id="sidebar-user-role">member</div>
+          </div>
+        </div>
+        <button class="nav-item mt-2" id="btn-logout"><span class="icon">🚪</span> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>Dashboard</h1>
+        <div class="top-bar-actions admin-only">
+          <button class="btn btn-primary btn-sm" id="btn-new-project">+ New Project</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card total fade-in stagger-1">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" id="stat-total">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card progress fade-in stagger-2">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-number" id="stat-progress">0</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card done fade-in stagger-3">
+          <div class="stat-icon">✅</div>
+          <div class="stat-number" id="stat-done">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card overdue fade-in stagger-4">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-number" id="stat-overdue">0</div>
+          <div class="stat-label">Overdue</div>
+        </div>
+      </div>
+
+      <!-- Projects Section -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Your Projects</h2>
+        </div>
+        <div class="projects-grid" id="projects-grid">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- Recent Tasks -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Recent Tasks</h2>
+        </div>
+        <div class="task-list" id="recent-tasks">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Project Modal -->
+  <div class="modal-overlay" id="modal-project">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>New Project</h2>
+        <button class="modal-close" id="modal-project-close">✕</button>
+      </div>
+      <form id="form-project">
+        <div class="form-group">
+          <label for="project-name">Project Name</label>
+          <input type="text" id="project-name" placeholder="My Awesome Project" required minlength="2">
+        </div>
+        <div class="form-group">
+          <label for="project-desc">Description</label>
+          <input type="text" id="project-desc" placeholder="Brief description (optional)">
+        </div>
+        <div class="form-group">
+          <label for="project-color">Color</label>
+          <input type="color" id="project-color" value="#7c3aed" style="height:42px">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.closeModal('modal-project')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
